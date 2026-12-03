@@ -137,7 +137,7 @@ function iniciarMaterias() {
         return texto.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('pt-BR').trim();
     }
 
-    function configurarSituacao(item, materia) {
+    function configurarSituacao(item, materia, resultado) {
         const botoes = Array.from(item.querySelectorAll('.botoes-situacao button'));
         const situacao = item.querySelector('.materia-situacao');
         const rotulos = {
@@ -148,6 +148,7 @@ function iniciarMaterias() {
 
         function atualizarSituacao() {
             item.dataset.situacao = materia.situacao ?? '';
+            resultado.hidden = Object.hasOwn(rotulos, materia.situacao);
             situacao.textContent = rotulos[materia.situacao] ?? 'Em andamento';
             for (const botao of botoes) {
                 botao.setAttribute('aria-pressed', String(botao.dataset.situacao === materia.situacao));
@@ -207,7 +208,7 @@ function iniciarMaterias() {
         });
 
         atualizarResultado(campos, resultado);
-        configurarSituacao(item, materia);
+        configurarSituacao(item, materia, resultado);
         lista.append(item);
     }
 
