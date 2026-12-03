@@ -331,6 +331,25 @@ summary {
     color: #b9c9e2;
 }
 
+.dica-atalho {
+    display: none;
+    max-width: 49rem;
+    margin: 0 auto 1rem;
+    padding-inline: .85rem;
+    border: 1px solid var(--borda);
+    border-radius: .65rem;
+    background: #eff5ff;
+    font-size: .9rem;
+}
+
+.dica-atalho summary { width: auto; }
+.dica-atalho ul { padding-inline-start: 1.2rem; }
+.dica-atalho li + li { margin-top: .5rem; }
+
+@media (pointer: coarse) and (display-mode: browser) {
+    .dica-atalho { display: block; }
+}
+
 @media (max-width: 760px) {
     .area-materias { grid-template-columns: minmax(0, 1fr); }
     .rodape-conteudo { grid-template-columns: minmax(0, 1fr); }
