@@ -157,6 +157,7 @@ p { margin-block: .55rem; }
 
 #form-materia > label { margin-top: .9rem; }
 #form-materia button { width: 100%; }
+.busca-materia { margin-top: .85rem; }
 
 label {
     display: block;
@@ -230,6 +231,50 @@ form button { margin-top: .75rem; }
     border: 1px solid var(--borda);
     border-radius: .75rem;
     background: #fbfcfe;
+}
+
+.materia[data-situacao="aprovada"] {
+    border-color: #5e9e7f;
+    background: #eef8f2;
+}
+
+.materia[data-situacao="reprovada"] {
+    border-color: #c97882;
+    background: #fff0f2;
+}
+
+.finalizacao {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem .75rem;
+    margin-top: .85rem;
+}
+
+.materia-situacao { margin: 0; font-weight: 650; }
+[data-situacao="aprovada"] > .finalizacao { color: #126446; }
+[data-situacao="reprovada"] > .finalizacao { color: #8b2634; }
+
+.botoes-situacao {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+}
+
+.botoes-situacao button {
+    --cor-situacao: #126446;
+    background: white;
+    color: var(--cor-situacao);
+    border-color: currentColor;
+    font-size: .875rem;
+}
+
+.botoes-situacao button[data-situacao="reprovada"] { --cor-situacao: #8b2634; }
+.botoes-situacao button:hover { background: var(--fundo); }
+.botoes-situacao button[aria-pressed="true"] {
+    background: var(--cor-situacao);
+    color: white;
 }
 
 .materia-cabecalho {

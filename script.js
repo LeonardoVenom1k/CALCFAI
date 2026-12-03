@@ -88,6 +88,7 @@ function iniciarMaterias() {
     const aviso = document.querySelector('#aviso-armazenamento');
     const filtroAno = document.querySelector('#filtro-ano');
     const filtroSemestre = document.querySelector('#filtro-semestre');
+    const busca = document.querySelector('#busca-materia');
     const hoje = new Date();
     formulario.querySelector('[name="ano"]').value = hoje.getFullYear();
     formulario.querySelector('[name="semestre"]').value = hoje.getMonth() < 6 ? '1' : '2';
@@ -132,6 +133,34 @@ function iniciarMaterias() {
         }
     }
 
+    function normalizarBusca(texto) {
+        return texto.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('pt-BR').trim();
+    }
+
+    function configurarSituacao(item, materia) {
+        const botoes = Array.from(item.querySelectorAll('.botoes-situacao button'));
+        const situacao = item.querySelector('.materia-situacao');
+        const rotulos = { aprovada: 'Aprovada', reprovada: 'Reprovada' };
+
+        function atualizarSituacao() {
+            item.dataset.situacao = materia.situacao ?? '';
+            situacao.textContent = rotulos[materia.situacao] ?? 'Em andamento';
+            for (const botao of botoes) {
+                botao.setAttribute('aria-pressed', String(botao.dataset.situacao === materia.situacao));
+            }
+        }
+
+        for (const botao of botoes) {
+            botao.addEventListener('click', () => {
+                const escolhida = botao.dataset.situacao;
+                materia.situacao = materia.situacao === escolhida ? null : escolhida;
+                atualizarSituacao();
+                salvarMaterias();
+            });
+        }
+        atualizarSituacao();
+    }
+
     function exibirMateria(materia) {
         const item = modelo.content.firstElementChild.cloneNode(true);
         item.querySelector('h3').textContent = materia.nome;
@@ -174,6 +203,7 @@ function iniciarMaterias() {
         });
 
         atualizarResultado(campos, resultado);
+        configurarSituacao(item, materia);
         lista.append(item);
     }
 
@@ -189,12 +219,14 @@ function iniciarMaterias() {
         filtroAno.value = Array.from(filtroAno.options).some(opcao => opcao.value === anoSelecionado)
             ? anoSelecionado : '';
 
+        const termo = normalizarBusca(busca.value);
         const visiveis = materias.filter(materia => {
             const periodo = temPeriodo(materia);
             const ano = periodo ? String(materia.ano) : 'sem-periodo';
             const semestre = periodo ? String(materia.semestre) : '';
             return (!filtroAno.value || filtroAno.value === ano) &&
-                (!filtroSemestre.value || filtroSemestre.value === semestre);
+                (!filtroSemestre.value || filtroSemestre.value === semestre) &&
+                normalizarBusca(materia.nome).includes(termo);
         });
         visiveis.sort((a, b) =>
             Number(temPeriodo(b)) - Number(temPeriodo(a)) ||
@@ -205,12 +237,13 @@ function iniciarMaterias() {
         visiveis.forEach(exibirMateria);
         listaVazia.hidden = visiveis.length > 0;
         listaVazia.textContent = materias.length
-            ? 'Nenhuma matéria encontrada com esses filtros.'
+            ? 'Nenhuma matéria encontrada. Ajuste a busca ou os filtros.'
             : 'Nenhuma matéria cadastrada.';
     }
 
     filtroAno.addEventListener('change', atualizarLista);
     filtroSemestre.addEventListener('change', atualizarLista);
+    busca.addEventListener('input', atualizarLista);
     atualizarLista();
 
     formulario.addEventListener('submit', evento => {
@@ -228,6 +261,7 @@ function iniciarMaterias() {
         salvarMaterias();
         filtroAno.value = '';
         filtroSemestre.value = '';
+        busca.value = '';
         atualizarLista();
         campoNome.value = '';
         campoNome.focus();

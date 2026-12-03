@@ -8,8 +8,8 @@
     <link rel="icon" type="image/jpeg" href="img/logofai.jpg">
     <link rel="apple-touch-icon" sizes="180x180" href="img/icone-fai-180.png">
     <link rel="manifest" href="manifest.webmanifest">
-    <link rel="stylesheet" href="style.css?v=5">
-    <script src="script.js?v=3" defer></script>
+    <link rel="stylesheet" href="style.css?v=6">
+    <script src="script.js?v=4" defer></script>
 </head>
 <body>
     <header class="topo">
@@ -54,6 +54,9 @@
                 </form>
                 <div class="biblioteca">
                     <h2>Matérias cadastradas</h2>
+                    <label class="busca-materia">Buscar matéria
+                        <input id="busca-materia" type="search" placeholder="Digite o nome da matéria">
+                    </label>
                     <div class="periodo filtros">
                         <label>Filtrar por ano <select id="filtro-ano"></select></label>
                         <label>Filtrar por semestre
@@ -83,6 +86,13 @@
                 <label>2º bimestre <input type="text" inputmode="decimal" placeholder="0 a 100"></label>
             </div>
             <div class="resultado" role="status"></div>
+            <div class="finalizacao">
+                <p class="materia-situacao" role="status"></p>
+                <div class="botoes-situacao" role="group" aria-label="Resultado da matéria">
+                    <button type="button" data-situacao="aprovada" aria-pressed="false">Passei</button>
+                    <button type="button" data-situacao="reprovada" aria-pressed="false">Reprovei</button>
+                </div>
+            </div>
             <details>
                 <summary>Editar período</summary>
                 <form>
