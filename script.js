@@ -70,177 +70,173 @@ function atualizarResultado(campos, resultado) {
     }));
 }
 
-const camposCalculadora = [document.querySelector('#nota1'), document.querySelector('#nota2')];
-const resultadoCalculadora = document.querySelector('#resultado');
-for (const campo of camposCalculadora) {
-    campo.addEventListener('input', () => atualizarResultado(camposCalculadora, resultadoCalculadora));
-}
-atualizarResultado(camposCalculadora, resultadoCalculadora);
-
-const abas = document.querySelectorAll('.abas a');
-
-function atualizarAba() {
-    const ativa = location.hash === '#minhas-materias' ? '#minhas-materias' : '#calculadora';
-    for (const aba of abas) {
-        const destino = aba.getAttribute('href');
-        document.querySelector(destino).hidden = destino !== ativa;
-        if (destino === ativa) aba.setAttribute('aria-current', 'page');
-        else aba.removeAttribute('aria-current');
+function iniciarCalculadora() {
+    const camposCalculadora = [document.querySelector('#nota1'), document.querySelector('#nota2')];
+    const resultadoCalculadora = document.querySelector('#resultado');
+    for (const campo of camposCalculadora) {
+        campo.addEventListener('input', () => atualizarResultado(camposCalculadora, resultadoCalculadora));
     }
+    atualizarResultado(camposCalculadora, resultadoCalculadora);
 }
 
-window.addEventListener('hashchange', atualizarAba);
-atualizarAba();
+function iniciarMaterias() {
+    const lista = document.querySelector('#materias');
+    const listaVazia = document.querySelector('#lista-vazia');
+    const modelo = document.querySelector('#modelo-materia');
+    const formulario = document.querySelector('#form-materia');
+    const campoNome = document.querySelector('#nome-materia');
+    const aviso = document.querySelector('#aviso-armazenamento');
+    const filtroAno = document.querySelector('#filtro-ano');
+    const filtroSemestre = document.querySelector('#filtro-semestre');
+    const hoje = new Date();
+    formulario.querySelector('[name="ano"]').value = hoje.getFullYear();
+    formulario.querySelector('[name="semestre"]').value = hoje.getMonth() < 6 ? '1' : '2';
 
-const lista = document.querySelector('#materias');
-const listaVazia = document.querySelector('#lista-vazia');
-const modelo = document.querySelector('#modelo-materia');
-const formulario = document.querySelector('#form-materia');
-const campoNome = document.querySelector('#nome-materia');
-const aviso = document.querySelector('#aviso-armazenamento');
-const filtroAno = document.querySelector('#filtro-ano');
-const filtroSemestre = document.querySelector('#filtro-semestre');
-const hoje = new Date();
-formulario.elements.ano.value = hoje.getFullYear();
-formulario.elements.semestre.value = hoje.getMonth() < 6 ? '1' : '2';
-
-function mostrarAviso(mensagem) {
-    aviso.textContent = mensagem;
-    aviso.hidden = mensagem === '';
-}
-
-function carregarMaterias() {
-    try {
-        const dados = JSON.parse(localStorage.getItem(CHAVE_MATERIAS) ?? '[]');
-        return dados.filter(materia =>
-            typeof materia?.nome === 'string' && materia.nome.trim() &&
-            Array.isArray(materia.notas) && materia.notas.length === 2 &&
-            materia.notas.every(nota => typeof nota === 'string')
-        );
-    } catch {
-        mostrarAviso('Não foi possível recuperar as matérias salvas neste navegador.');
-        return [];
+    function mostrarAviso(mensagem) {
+        aviso.textContent = mensagem;
+        aviso.hidden = mensagem === '';
     }
-}
 
-const materias = carregarMaterias();
-
-function temPeriodo(materia) {
-    return Number.isInteger(materia.ano) && materia.ano >= 1900 && materia.ano <= 9999 &&
-        (materia.semestre === 1 || materia.semestre === 2);
-}
-
-function definirPeriodo(materia, form) {
-    materia.ano = Number(form.elements.ano.value);
-    materia.semestre = Number(form.elements.semestre.value);
-}
-
-function salvarMaterias() {
-    try {
-        localStorage.setItem(CHAVE_MATERIAS, JSON.stringify(materias));
-        mostrarAviso('');
-    } catch {
-        mostrarAviso('Não foi possível salvar as alterações neste navegador.');
+    function carregarMaterias() {
+        try {
+            const dados = JSON.parse(localStorage.getItem(CHAVE_MATERIAS) ?? '[]');
+            return dados.filter(materia =>
+                typeof materia?.nome === 'string' && materia.nome.trim() &&
+                Array.isArray(materia.notas) && materia.notas.length === 2 &&
+                materia.notas.every(nota => typeof nota === 'string')
+            );
+        } catch {
+            mostrarAviso('Não foi possível recuperar as matérias salvas neste navegador.');
+            return [];
+        }
     }
-}
 
-function exibirMateria(materia) {
-    const item = modelo.content.firstElementChild.cloneNode(true);
-    item.querySelector('h3').textContent = materia.nome;
-    const periodo = temPeriodo(materia);
-    item.querySelector('.materia-periodo').textContent = periodo
-        ? `${materia.ano} · ${materia.semestre}º semestre`
-        : 'Sem período definido';
+    const materias = carregarMaterias();
 
-    const campos = Array.from(item.querySelectorAll('.notas input'));
-    const resultado = item.querySelector('.resultado');
-    campos.forEach((campo, indice) => {
-        campo.value = materia.notas[indice];
-        campo.setAttribute('aria-label', `${materia.nome}, ${indice + 1}º bimestre`);
-        campo.addEventListener('input', () => {
-            materia.notas[indice] = campo.value;
-            atualizarResultado(campos, resultado);
-            salvarMaterias();
+    function temPeriodo(materia) {
+        return Number.isInteger(materia.ano) && materia.ano >= 1900 && materia.ano <= 9999 &&
+            (materia.semestre === 1 || materia.semestre === 2);
+    }
+
+    function definirPeriodo(materia, form) {
+        materia.ano = Number(form.querySelector('[name="ano"]').value);
+        materia.semestre = Number(form.querySelector('[name="semestre"]').value);
+    }
+
+    function salvarMaterias() {
+        try {
+            localStorage.setItem(CHAVE_MATERIAS, JSON.stringify(materias));
+            mostrarAviso('');
+        } catch {
+            mostrarAviso('Não foi possível salvar as alterações neste navegador.');
+        }
+    }
+
+    function exibirMateria(materia) {
+        const item = modelo.content.firstElementChild.cloneNode(true);
+        item.querySelector('h3').textContent = materia.nome;
+        const periodo = temPeriodo(materia);
+        item.querySelector('.materia-periodo').textContent = periodo
+            ? `${materia.ano} · ${materia.semestre}º semestre`
+            : 'Sem período definido';
+
+        const campos = Array.from(item.querySelectorAll('.notas input'));
+        const resultado = item.querySelector('.resultado');
+        campos.forEach((campo, indice) => {
+            campo.value = materia.notas[indice];
+            campo.setAttribute('aria-label', `${materia.nome}, ${indice + 1}º bimestre`);
+            campo.addEventListener('input', () => {
+                materia.notas[indice] = campo.value;
+                atualizarResultado(campos, resultado);
+                salvarMaterias();
+            });
         });
-    });
 
-    const remover = item.querySelector('.remover');
-    remover.setAttribute('aria-label', `Remover ${materia.nome}`);
-    remover.addEventListener('click', () => {
-        if (!window.confirm(`Remover a matéria "${materia.nome}" e suas notas?`)) return;
-        materias.splice(materias.indexOf(materia), 1);
+        const remover = item.querySelector('.remover');
+        remover.setAttribute('aria-label', `Remover ${materia.nome}`);
+        remover.addEventListener('click', () => {
+            if (!window.confirm(`Remover a matéria "${materia.nome}" e suas notas?`)) return;
+            materias.splice(materias.indexOf(materia), 1);
+            salvarMaterias();
+            atualizarLista();
+            campoNome.focus();
+        });
+
+        const editor = item.querySelector('form');
+        editor.querySelector('[name="ano"]').value = periodo ? materia.ano : '';
+        editor.querySelector('[name="semestre"]').value = periodo ? materia.semestre : formulario.querySelector('[name="semestre"]').value;
+        editor.addEventListener('submit', evento => {
+            evento.preventDefault();
+            definirPeriodo(materia, editor);
+            salvarMaterias();
+            atualizarLista();
+            filtroAno.focus();
+        });
+
+        atualizarResultado(campos, resultado);
+        lista.append(item);
+    }
+
+    function atualizarLista() {
+        const anoSelecionado = filtroAno.value;
+        const anos = [...new Set(materias.filter(temPeriodo).map(materia => materia.ano))];
+        anos.sort((a, b) => b - a);
+        filtroAno.replaceChildren(new Option('Todos os anos', ''));
+        for (const ano of anos) filtroAno.add(new Option(ano, ano));
+        if (materias.some(materia => !temPeriodo(materia))) {
+            filtroAno.add(new Option('Sem período definido', 'sem-periodo'));
+        }
+        filtroAno.value = Array.from(filtroAno.options).some(opcao => opcao.value === anoSelecionado)
+            ? anoSelecionado : '';
+
+        const visiveis = materias.filter(materia => {
+            const periodo = temPeriodo(materia);
+            const ano = periodo ? String(materia.ano) : 'sem-periodo';
+            const semestre = periodo ? String(materia.semestre) : '';
+            return (!filtroAno.value || filtroAno.value === ano) &&
+                (!filtroSemestre.value || filtroSemestre.value === semestre);
+        });
+        visiveis.sort((a, b) =>
+            Number(temPeriodo(b)) - Number(temPeriodo(a)) ||
+            (b.ano || 0) - (a.ano || 0) || (b.semestre || 0) - (a.semestre || 0) ||
+            a.nome.localeCompare(b.nome, 'pt-BR')
+        );
+        lista.replaceChildren();
+        visiveis.forEach(exibirMateria);
+        listaVazia.hidden = visiveis.length > 0;
+        listaVazia.textContent = materias.length
+            ? 'Nenhuma matéria encontrada com esses filtros.'
+            : 'Nenhuma matéria cadastrada.';
+    }
+
+    filtroAno.addEventListener('change', atualizarLista);
+    filtroSemestre.addEventListener('change', atualizarLista);
+    atualizarLista();
+
+    formulario.addEventListener('submit', evento => {
+        evento.preventDefault();
+        const nome = campoNome.value.trim();
+        if (!nome) {
+            campoNome.value = '';
+            campoNome.reportValidity();
+            return;
+        }
+
+        const materia = { nome, notas: ['', ''] };
+        definirPeriodo(materia, formulario);
+        materias.push(materia);
         salvarMaterias();
+        filtroAno.value = '';
+        filtroSemestre.value = '';
         atualizarLista();
+        campoNome.value = '';
         campoNome.focus();
     });
-
-    const editor = item.querySelector('form');
-    editor.elements.ano.value = periodo ? materia.ano : '';
-    editor.elements.semestre.value = periodo ? materia.semestre : formulario.elements.semestre.value;
-    editor.addEventListener('submit', evento => {
-        evento.preventDefault();
-        definirPeriodo(materia, editor);
-        salvarMaterias();
-        atualizarLista();
-        filtroAno.focus();
-    });
-
-    atualizarResultado(campos, resultado);
-    lista.append(item);
 }
 
-function atualizarLista() {
-    const anoSelecionado = filtroAno.value;
-    const anos = [...new Set(materias.filter(temPeriodo).map(materia => materia.ano))];
-    anos.sort((a, b) => b - a);
-    filtroAno.replaceChildren(new Option('Todos os anos', ''));
-    for (const ano of anos) filtroAno.add(new Option(ano, ano));
-    if (materias.some(materia => !temPeriodo(materia))) {
-        filtroAno.add(new Option('Sem período definido', 'sem-periodo'));
-    }
-    filtroAno.value = Array.from(filtroAno.options).some(opcao => opcao.value === anoSelecionado)
-        ? anoSelecionado : '';
-
-    const visiveis = materias.filter(materia => {
-        const periodo = temPeriodo(materia);
-        const ano = periodo ? String(materia.ano) : 'sem-periodo';
-        const semestre = periodo ? String(materia.semestre) : '';
-        return (!filtroAno.value || filtroAno.value === ano) &&
-            (!filtroSemestre.value || filtroSemestre.value === semestre);
-    });
-    visiveis.sort((a, b) =>
-        Number(temPeriodo(b)) - Number(temPeriodo(a)) ||
-        (b.ano || 0) - (a.ano || 0) || (b.semestre || 0) - (a.semestre || 0) ||
-        a.nome.localeCompare(b.nome, 'pt-BR')
-    );
-    lista.replaceChildren();
-    visiveis.forEach(exibirMateria);
-    listaVazia.hidden = visiveis.length > 0;
-    listaVazia.textContent = materias.length
-        ? 'Nenhuma matéria encontrada com esses filtros.'
-        : 'Nenhuma matéria cadastrada.';
+if (document.querySelector('#calculadora')) {
+    if (location.hash === '#minhas-materias') location.replace('materias.html');
+    else iniciarCalculadora();
 }
 
-filtroAno.addEventListener('change', atualizarLista);
-filtroSemestre.addEventListener('change', atualizarLista);
-atualizarLista();
-
-formulario.addEventListener('submit', evento => {
-    evento.preventDefault();
-    const nome = campoNome.value.trim();
-    if (!nome) {
-        campoNome.value = '';
-        campoNome.reportValidity();
-        return;
-    }
-
-    const materia = { nome, notas: ['', ''] };
-    definirPeriodo(materia, formulario);
-    materias.push(materia);
-    salvarMaterias();
-    filtroAno.value = '';
-    filtroSemestre.value = '';
-    atualizarLista();
-    campoNome.value = '';
-    campoNome.focus();
-});
+if (document.querySelector('#minhas-materias')) iniciarMaterias();

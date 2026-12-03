@@ -4,106 +4,55 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CALCFAI</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+    <meta name="theme-color" content="#101f38">
+    <link rel="stylesheet" href="style.css?v=3">
+    <script src="script.js?v=3" defer></script>
 </head>
 <body>
-    <div class="background" aria-hidden="true"></div>
+    <header class="topo">
+        <div class="topo-conteudo">
+            <div class="marca"><img src="img/logofai.jpg" alt="" class="logo"> CALCFAI</div>
+            <nav class="abas" aria-label="Seções da CALCFAI">
+                <a href="index.html" aria-current="page">Calculadora</a>
+                <a href="materias.html">Minhas matérias</a>
+            </nav>
+        </div>
+    </header>
     <main>
-        <nav class="abas" aria-label="Seções da CALCFAI">
-            <a href="#calculadora" aria-current="page">Calculadora</a>
-            <a href="#minhas-materias">Minhas matérias</a>
-        </nav>
+        <noscript><p class="resultado">Ative o JavaScript para calcular e salvar as notas.</p></noscript>
+
         <section id="calculadora" class="painel calculadora" aria-labelledby="titulo">
-            <img src="img/logofai.jpg" alt="FAI" class="logo">
             <h1 id="titulo">Calculadora de exame final</h1>
-            <p>Cada bimestre vale 100 pontos. A aprovação direta exige 140 pontos na soma (média 70).</p>
+            <p class="descricao">Informe as notas dos dois bimestres para acompanhar sua situação.</p>
+            <div class="criterios">
+                <div><strong>100 pontos</strong><span>Máximo por bimestre</span></div>
+                <div><strong>140 pontos</strong><span>Soma para passar direto</span></div>
+                <div><strong>70 pontos</strong><span>Média para passar direto</span></div>
+            </div>
             <div class="notas">
                 <label>1º bimestre <input type="text" inputmode="decimal" id="nota1" placeholder="0 a 100"></label>
                 <label>2º bimestre <input type="text" inputmode="decimal" id="nota2" placeholder="0 a 100"></label>
             </div>
             <div class="resultado" id="resultado" role="status"></div>
         </section>
-
-        <section id="minhas-materias" class="painel" aria-labelledby="titulo-materias" hidden>
-            <h2 id="titulo-materias">Minhas matérias</h2>
-            <p>As matérias e suas notas são salvas neste navegador.</p>
-            <form id="form-materia">
-                <label for="nome-materia">Nome da matéria</label>
-                <input id="nome-materia" type="text" required maxlength="100" placeholder="Ex.: Matemática">
-                <div class="periodo">
-                    <label>Ano letivo <input name="ano" type="number" inputmode="numeric" min="1900" max="9999" required></label>
-                    <label>Semestre
-                        <select name="semestre" required>
-                            <option value="1">1º semestre</option>
-                            <option value="2">2º semestre</option>
-                        </select>
-                    </label>
-                </div>
-                <button type="submit">Adicionar matéria</button>
-            </form>
-            <p id="aviso-armazenamento" role="status" hidden></p>
-            <div class="periodo filtros">
-                <label>Filtrar por ano <select id="filtro-ano"></select></label>
-                <label>Filtrar por semestre
-                    <select id="filtro-semestre">
-                        <option value="">Todos os semestres</option>
-                        <option value="1">1º semestre</option>
-                        <option value="2">2º semestre</option>
-                    </select>
-                </label>
-            </div>
-            <p id="lista-vazia" role="status"></p>
-            <ul id="materias" class="materias"></ul>
-        </section>
     </main>
 
-    <template id="modelo-materia">
-        <li class="materia">
-            <div class="materia-cabecalho">
-                <h3></h3>
-                <button type="button" class="remover">Remover</button>
-            </div>
-            <p class="materia-periodo"></p>
-            <div class="notas">
-                <label>1º bimestre <input type="text" inputmode="decimal" placeholder="0 a 100"></label>
-                <label>2º bimestre <input type="text" inputmode="decimal" placeholder="0 a 100"></label>
-            </div>
-            <div class="resultado" role="status"></div>
-            <details>
-                <summary>Editar período</summary>
-                <form>
-                    <div class="periodo">
-                        <label>Ano letivo <input name="ano" type="number" inputmode="numeric" min="1900" max="9999" required></label>
-                        <label>Semestre
-                            <select name="semestre" required>
-                                <option value="1">1º semestre</option>
-                                <option value="2">2º semestre</option>
-                            </select>
-                        </label>
-                    </div>
-                    <button type="submit">Salvar período</button>
-                </form>
-            </details>
-        </li>
-    </template>
     <footer>
-    <p>
-        Este site foi desenvolvido exclusivamente para fins acadêmicos, como parte das atividades da
-        <strong>FAI - CENTRO DE ENSINO SUPERIOR</strong>, localizada em Santa Rita do Sapucaí - MG.
-    </p>
-    <p>
-        Endereço: Av. Antônio de Cássia, 472 - Jardim Santo Antônio, Santa Rita do Sapucaí - MG, 37537-348.
-    </p>
-    <p>
-        Projeto sem fins lucrativos, sem finalidade comercial e com objetivo unicamente educativo.
-        Não reivindicamos direitos autorais sobre imagens ou conteúdos utilizados. Caso haja qualquer problema
-        relacionado a direitos, favor entrar em contato com a coordenação da instituição.
-    </p>
-    <p>
-        © 2025 | Projeto Educacional | Todos os direitos reservados aos autores originais dos materiais utilizados.
-    </p>
-
-</footer>
+        <p>
+            Este site foi desenvolvido exclusivamente para fins acadêmicos, como parte das atividades da
+            <strong>FAI - CENTRO DE ENSINO SUPERIOR</strong>, localizada em Santa Rita do Sapucaí - MG.
+        </p>
+        <p>
+            Endereço: Av. Antônio de Cássia, 472 - Jardim Santo Antônio, Santa Rita do Sapucaí - MG, 37537-348.
+        </p>
+        <p>
+            Projeto sem fins lucrativos, sem finalidade comercial e com objetivo unicamente educativo.
+            Não reivindicamos direitos autorais sobre imagens ou conteúdos utilizados. Caso haja qualquer problema
+            relacionado a direitos, favor entrar em contato com a coordenação da instituição.
+        </p>
+        <p>
+            © 2025 | Projeto Educacional | Todos os direitos reservados aos autores originais dos materiais utilizados.
+        </p>
+    </footer>
 </body>
 </html>
