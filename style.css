@@ -302,6 +302,35 @@ form button { margin-top: .75rem; }
 
 .remover:hover { background: #fae9ec; }
 
+.confirmacao {
+    width: min(29rem, calc(100% - 2rem));
+    max-height: calc(100% - 2rem);
+    padding: clamp(1rem, 4vw, 1.5rem);
+    border: 1px solid var(--borda);
+    border-radius: 1rem;
+    background: white;
+    color: var(--texto);
+    box-shadow: 0 1rem 3rem #101f3850;
+}
+
+.confirmacao::backdrop { background: #101f3899; }
+.confirmacao p { margin-block: .75rem 1rem; overflow-wrap: anywhere; }
+
+.confirmacao-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: .5rem;
+}
+
+.confirmacao-acoes button { margin: 0; }
+.cancelar-confirmacao { background: var(--fundo); color: var(--texto); }
+.cancelar-confirmacao:hover { background: #e0e9f6; }
+#confirmar-materia[data-situacao="aprovada"] { background: #126446; }
+#confirmar-materia[data-situacao="reprovada"],
+#confirmar-materia[data-situacao="reprovada-por-faltas"] { background: #8b2634; }
+#confirmar-materia:hover { filter: brightness(.88); }
+
 .resultado {
     margin-top: 1rem;
     padding: .7rem .85rem;

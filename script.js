@@ -89,9 +89,30 @@ function iniciarMaterias() {
     const filtroAno = document.querySelector('#filtro-ano');
     const filtroSemestre = document.querySelector('#filtro-semestre');
     const busca = document.querySelector('#busca-materia');
+    const confirmacao = document.querySelector('#confirmacao-materia');
+    const tituloConfirmacao = document.querySelector('#titulo-confirmacao');
+    const textoConfirmacao = document.querySelector('#texto-confirmacao');
+    const botaoConfirmar = document.querySelector('#confirmar-materia');
+    let acaoConfirmada;
     const hoje = new Date();
     formulario.querySelector('[name="ano"]').value = hoje.getFullYear();
     formulario.querySelector('[name="semestre"]').value = hoje.getMonth() < 6 ? '1' : '2';
+
+    function pedirConfirmacao(titulo, texto, rotulo, situacao, acao) {
+        tituloConfirmacao.textContent = titulo;
+        textoConfirmacao.textContent = texto;
+        botaoConfirmar.textContent = rotulo;
+        botaoConfirmar.dataset.situacao = situacao;
+        acaoConfirmada = acao;
+        confirmacao.returnValue = '';
+        confirmacao.showModal();
+    }
+
+    confirmacao.addEventListener('close', () => {
+        const acao = acaoConfirmada;
+        acaoConfirmada = undefined;
+        if (confirmacao.returnValue === 'confirmar') acao();
+    });
 
     function mostrarAviso(mensagem) {
         aviso.textContent = mensagem;
@@ -162,10 +183,19 @@ function iniciarMaterias() {
 
         for (const botao of botoes) {
             botao.addEventListener('click', () => {
-                materia.situacao = botao.dataset.situacao;
-                atualizarSituacao();
-                salvarMaterias();
-                situacao.focus();
+                const escolhida = botao.dataset.situacao;
+                pedirConfirmacao(
+                    'Confirmar resultado?',
+                    `A matéria “${materia.nome}” ficará com o resultado “${rotulos[escolhida]}”. Para alterar depois, será preciso remover a matéria e cadastrá-la novamente.`,
+                    'Confirmar resultado',
+                    escolhida,
+                    () => {
+                        materia.situacao = escolhida;
+                        atualizarSituacao();
+                        salvarMaterias();
+                        situacao.focus();
+                    }
+                );
             });
         }
         atualizarSituacao();
@@ -194,11 +224,18 @@ function iniciarMaterias() {
         const remover = item.querySelector('.remover');
         remover.setAttribute('aria-label', `Remover ${materia.nome}`);
         remover.addEventListener('click', () => {
-            if (!window.confirm(`Remover a matéria "${materia.nome}" e suas notas?`)) return;
-            materias.splice(materias.indexOf(materia), 1);
-            salvarMaterias();
-            atualizarLista();
-            campoNome.focus();
+            pedirConfirmacao(
+                'Remover matéria?',
+                `A matéria “${materia.nome}”, suas notas e seu resultado serão excluídos deste navegador.`,
+                'Remover matéria',
+                'reprovada',
+                () => {
+                    materias.splice(materias.indexOf(materia), 1);
+                    salvarMaterias();
+                    atualizarLista();
+                    campoNome.focus();
+                }
+            );
         });
 
         const editor = item.querySelector('form');

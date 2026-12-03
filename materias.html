@@ -8,8 +8,8 @@
     <link rel="icon" type="image/jpeg" href="img/logofai.jpg">
     <link rel="apple-touch-icon" sizes="180x180" href="img/icone-fai-180.png">
     <link rel="manifest" href="manifest.webmanifest">
-    <link rel="stylesheet" href="style.css?v=8">
-    <script src="script.js?v=7" defer></script>
+    <link rel="stylesheet" href="style.css?v=9">
+    <script src="script.js?v=8" defer></script>
 </head>
 <body>
     <header class="topo">
@@ -73,6 +73,17 @@
             </div>
         </section>
     </main>
+
+    <dialog id="confirmacao-materia" class="confirmacao" aria-labelledby="titulo-confirmacao" aria-describedby="texto-confirmacao">
+        <form method="dialog">
+            <h2 id="titulo-confirmacao"></h2>
+            <p id="texto-confirmacao"></p>
+            <div class="confirmacao-acoes">
+                <button type="submit" value="cancelar" class="cancelar-confirmacao" autofocus>Cancelar</button>
+                <button type="submit" value="confirmar" id="confirmar-materia">Confirmar</button>
+            </div>
+        </form>
+    </dialog>
 
     <template id="modelo-materia">
         <li class="materia">
