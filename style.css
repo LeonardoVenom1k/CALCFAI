@@ -238,7 +238,8 @@ form button { margin-top: .75rem; }
     background: #eef8f2;
 }
 
-.materia[data-situacao="reprovada"] {
+.materia[data-situacao="reprovada"],
+.materia[data-situacao="reprovada-por-faltas"] {
     border-color: #c97882;
     background: #fff0f2;
 }
@@ -254,7 +255,8 @@ form button { margin-top: .75rem; }
 
 .materia-situacao { margin: 0; font-weight: 650; }
 [data-situacao="aprovada"] > .finalizacao { color: #126446; }
-[data-situacao="reprovada"] > .finalizacao { color: #8b2634; }
+[data-situacao="reprovada"] > .finalizacao,
+[data-situacao="reprovada-por-faltas"] > .finalizacao { color: #8b2634; }
 
 .botoes-situacao {
     display: flex;
@@ -270,7 +272,8 @@ form button { margin-top: .75rem; }
     font-size: .875rem;
 }
 
-.botoes-situacao button[data-situacao="reprovada"] { --cor-situacao: #8b2634; }
+.botoes-situacao button[data-situacao="reprovada"],
+.botoes-situacao button[data-situacao="reprovada-por-faltas"] { --cor-situacao: #8b2634; }
 .botoes-situacao button:hover { background: var(--fundo); }
 .botoes-situacao button[aria-pressed="true"] {
     background: var(--cor-situacao);

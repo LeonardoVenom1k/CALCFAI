@@ -140,7 +140,11 @@ function iniciarMaterias() {
     function configurarSituacao(item, materia) {
         const botoes = Array.from(item.querySelectorAll('.botoes-situacao button'));
         const situacao = item.querySelector('.materia-situacao');
-        const rotulos = { aprovada: 'Aprovada', reprovada: 'Reprovada' };
+        const rotulos = {
+            aprovada: 'Aprovada',
+            reprovada: 'Reprovada',
+            'reprovada-por-faltas': 'Reprovada por faltas',
+        };
 
         function atualizarSituacao() {
             item.dataset.situacao = materia.situacao ?? '';
