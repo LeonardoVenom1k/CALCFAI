@@ -10,7 +10,11 @@
 <body>
     <div class="background" aria-hidden="true"></div>
     <main>
-        <section class="painel calculadora" aria-labelledby="titulo">
+        <nav class="abas" aria-label="Seções da CALCFAI">
+            <a href="#calculadora" aria-current="page">Calculadora</a>
+            <a href="#minhas-materias">Minhas matérias</a>
+        </nav>
+        <section id="calculadora" class="painel calculadora" aria-labelledby="titulo">
             <img src="img/logofai.jpg" alt="FAI" class="logo">
             <h1 id="titulo">Calculadora de exame final</h1>
             <p>Cada bimestre vale 100 pontos. A aprovação direta exige 140 pontos na soma (média 70).</p>
@@ -21,18 +25,35 @@
             <div class="resultado" id="resultado" role="status"></div>
         </section>
 
-        <section class="painel" aria-labelledby="titulo-materias">
+        <section id="minhas-materias" class="painel" aria-labelledby="titulo-materias" hidden>
             <h2 id="titulo-materias">Minhas matérias</h2>
             <p>As matérias e suas notas são salvas neste navegador.</p>
             <form id="form-materia">
                 <label for="nome-materia">Nome da matéria</label>
-                <div class="cadastro">
-                    <input id="nome-materia" type="text" required maxlength="100" placeholder="Ex.: Matemática">
-                    <button type="submit">Adicionar</button>
+                <input id="nome-materia" type="text" required maxlength="100" placeholder="Ex.: Matemática">
+                <div class="periodo">
+                    <label>Ano letivo <input name="ano" type="number" inputmode="numeric" min="1900" max="9999" required></label>
+                    <label>Semestre
+                        <select name="semestre" required>
+                            <option value="1">1º semestre</option>
+                            <option value="2">2º semestre</option>
+                        </select>
+                    </label>
                 </div>
+                <button type="submit">Adicionar matéria</button>
             </form>
             <p id="aviso-armazenamento" role="status" hidden></p>
-            <p id="lista-vazia">Nenhuma matéria cadastrada.</p>
+            <div class="periodo filtros">
+                <label>Filtrar por ano <select id="filtro-ano"></select></label>
+                <label>Filtrar por semestre
+                    <select id="filtro-semestre">
+                        <option value="">Todos os semestres</option>
+                        <option value="1">1º semestre</option>
+                        <option value="2">2º semestre</option>
+                    </select>
+                </label>
+            </div>
+            <p id="lista-vazia" role="status"></p>
             <ul id="materias" class="materias"></ul>
         </section>
     </main>
@@ -43,11 +64,27 @@
                 <h3></h3>
                 <button type="button" class="remover">Remover</button>
             </div>
+            <p class="materia-periodo"></p>
             <div class="notas">
                 <label>1º bimestre <input type="text" inputmode="decimal" placeholder="0 a 100"></label>
                 <label>2º bimestre <input type="text" inputmode="decimal" placeholder="0 a 100"></label>
             </div>
             <div class="resultado" role="status"></div>
+            <details>
+                <summary>Editar período</summary>
+                <form>
+                    <div class="periodo">
+                        <label>Ano letivo <input name="ano" type="number" inputmode="numeric" min="1900" max="9999" required></label>
+                        <label>Semestre
+                            <select name="semestre" required>
+                                <option value="1">1º semestre</option>
+                                <option value="2">2º semestre</option>
+                            </select>
+                        </label>
+                    </div>
+                    <button type="submit">Salvar período</button>
+                </form>
+            </details>
         </li>
     </template>
     <footer>

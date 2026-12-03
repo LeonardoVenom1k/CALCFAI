@@ -24,12 +24,40 @@ body {
 
 main {
     flex: 1;
-    width: min(72rem, calc(100% - 2rem));
+    width: min(48rem, calc(100% - 2rem));
     margin: 2rem auto;
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    align-items: start;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
     gap: 1.25rem;
+}
+
+.abas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .4rem;
+    padding: .35rem;
+    border: 1px solid #527495;
+    border-radius: .8rem;
+    background: #071e36;
+}
+
+.abas a {
+    padding: .65rem .35rem;
+    border-radius: .5rem;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.abas a:hover {
+    background: #173e64;
+}
+
+.abas a[aria-current="page"] {
+    background: #bfe4ff;
+    color: #07325b;
 }
 
 .painel {
@@ -67,35 +95,47 @@ label {
     font-weight: bold;
 }
 
-.notas, .cadastro {
+.notas, .periodo {
     display: grid;
-    gap: .65rem;
-}
-
-.notas {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .65rem;
     margin-top: .85rem;
 }
 
-.cadastro {
-    grid-template-columns: minmax(0, 1fr) auto;
-    margin-top: .25rem;
+.filtros {
+    margin-top: 1.25rem;
+    border-top: 1px solid #527495;
+    padding-top: 1rem;
 }
 
-input, button {
+input, button, select {
     border: 1px solid transparent;
     border-radius: .45rem;
     padding: .55rem .7rem;
     font: inherit;
 }
 
-input {
+input, select {
     width: 100%;
     color: #12283f;
+    margin-top: .25rem;
 }
 
-.notas input {
-    margin-top: .25rem;
+form button {
+    margin-top: .75rem;
+}
+
+.materia-periodo {
+    color: #bfe4ff;
+}
+
+details {
+    margin-top: .75rem;
+}
+
+summary {
+    cursor: pointer;
+    padding-block: .5rem;
 }
 
 input[aria-invalid="true"] {
@@ -182,13 +222,12 @@ footer {
 
 @media (max-width: 760px) {
     main {
-        grid-template-columns: 1fr;
         margin: 1rem auto;
     }
 }
 
 @media (pointer: coarse), (max-width: 760px) {
-    input, button {
+    input, button, select, summary {
         min-height: 44px;
     }
 }
@@ -199,7 +238,7 @@ footer {
         gap: .75rem;
     }
 
-    .cadastro, .notas {
+    .periodo, .notas {
         grid-template-columns: minmax(0, 1fr);
     }
 
