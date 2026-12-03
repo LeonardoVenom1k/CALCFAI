@@ -146,9 +146,6 @@ button {
 .resultado {
     margin-top: .85rem;
     font-weight: bold;
-}
-
-.resultado {
     padding: .6rem .85rem;
     border-inline-start: 3px solid currentColor;
     border-radius: .4rem;
@@ -187,6 +184,27 @@ footer {
     main {
         grid-template-columns: 1fr;
         margin: 1rem auto;
+    }
+}
+
+@media (pointer: coarse), (max-width: 760px) {
+    input, button {
+        min-height: 44px;
+    }
+}
+
+@media (max-width: 390px) {
+    main {
+        width: calc(100% - 1rem);
+        gap: .75rem;
+    }
+
+    .cadastro, .notas {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .materia-cabecalho {
+        flex-wrap: wrap;
     }
 }
 
