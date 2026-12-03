@@ -8,8 +8,8 @@
     <link rel="icon" type="image/jpeg" href="img/logofai.jpg">
     <link rel="apple-touch-icon" sizes="180x180" href="img/icone-fai-180.png">
     <link rel="manifest" href="manifest.webmanifest">
-    <link rel="stylesheet" href="style.css?v=9">
-    <script src="script.js?v=8" defer></script>
+    <link rel="stylesheet" href="style.css?v=10">
+    <script src="script.js?v=9" defer></script>
 </head>
 <body>
     <header class="topo">
@@ -97,6 +97,22 @@
                 <label>2º bimestre <input type="text" inputmode="decimal" placeholder="0 a 100"></label>
             </div>
             <div class="resultado" role="status"></div>
+            <fieldset class="frequencia">
+                <legend>Controle de faltas</legend>
+                <div class="frequencia-campos">
+                    <label>Aulas por semana
+                        <select class="aulas-semana">
+                            <option value="">Selecione</option>
+                            <option value="1">Uma aula</option>
+                            <option value="2">Duas aulas</option>
+                        </select>
+                    </label>
+                    <label>Faltas registradas
+                        <input class="total-faltas" type="number" inputmode="numeric" min="0" step="1">
+                    </label>
+                </div>
+                <p class="saldo-faltas" role="status"></p>
+            </fieldset>
             <div class="finalizacao">
                 <p class="materia-situacao" role="status" tabindex="-1"></p>
                 <div class="botoes-situacao" role="group" aria-label="Resultado da matéria">

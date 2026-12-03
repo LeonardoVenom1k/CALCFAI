@@ -159,6 +159,29 @@ p { margin-block: .55rem; }
 #form-materia button { width: 100%; }
 .busca-materia { margin-top: .85rem; }
 
+.frequencia {
+    min-width: 0;
+    margin: 1rem 0 0;
+    padding: .65rem .8rem;
+    border: 1px solid var(--borda);
+    border-radius: .65rem;
+}
+
+.frequencia legend { padding-inline: .3rem; font-weight: 650; }
+
+.frequencia-campos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .65rem;
+}
+
+.saldo-faltas {
+    margin: .65rem 0 0;
+    padding: .4rem .5rem;
+    border-radius: .35rem;
+    font-size: .875rem;
+}
+
 label {
     display: block;
     min-width: 0;
@@ -442,7 +465,7 @@ summary {
 }
 
 @media (max-width: 390px) {
-    .notas, .periodo { grid-template-columns: minmax(0, 1fr); }
+    .notas, .periodo, .frequencia-campos { grid-template-columns: minmax(0, 1fr); }
     .materia-cabecalho { flex-wrap: wrap; }
 }
 

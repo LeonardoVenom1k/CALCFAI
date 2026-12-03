@@ -158,12 +158,58 @@ function iniciarMaterias() {
         return texto.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('pt-BR').trim();
     }
 
+    function configurarFrequencia(item, materia) {
+        const aulas = item.querySelector('.aulas-semana');
+        const faltas = item.querySelector('.total-faltas');
+        const saldo = item.querySelector('.saldo-faltas');
+        const limites = { 1: 8, 2: 18 };
+        aulas.value = materia.aulasPorSemana ?? '';
+        faltas.value = materia.faltas ?? 0;
+
+        function atualizarSaldo() {
+            const limite = limites[aulas.value];
+            const restante = limite - (materia.faltas ?? 0);
+            saldo.dataset.estado = restante < 0 ? 'erro' : restante === 0 ? 'exame' : '';
+            if (!limite) {
+                saldo.textContent = 'Selecione a quantidade de aulas por semana para ver o limite.';
+            } else if (restante < 0) {
+                saldo.textContent = `Limite ultrapassado. Você passou de ${limite} faltas.`;
+            } else if (restante === 0) {
+                saldo.textContent = `Limite de ${limite} faltas atingido. A próxima falta ultrapassa o limite.`;
+            } else {
+                saldo.textContent = `Faltas restantes: ${restante} de ${limite} permitidas.`;
+            }
+        }
+
+        aulas.addEventListener('change', () => {
+            materia.aulasPorSemana = aulas.value ? Number(aulas.value) : null;
+            atualizarSaldo();
+            salvarMaterias();
+        });
+        faltas.addEventListener('input', () => {
+            if (faltas.validity.badInput || !faltas.validity.valid) {
+                saldo.dataset.estado = 'erro';
+                saldo.textContent = 'Informe um número inteiro de faltas, a partir de zero.';
+                return;
+            }
+            materia.faltas = Number(faltas.value);
+            atualizarSaldo();
+            salvarMaterias();
+        });
+        faltas.addEventListener('blur', () => {
+            faltas.value = materia.faltas ?? 0;
+            atualizarSaldo();
+        });
+        atualizarSaldo();
+    }
+
     function configurarSituacao(item, materia, resultado, campos) {
         const grupo = item.querySelector('.botoes-situacao');
         const botoes = Array.from(item.querySelectorAll('.botoes-situacao button'));
         const situacao = item.querySelector('.materia-situacao');
         const periodo = item.querySelector('.materia-periodo');
         const editor = item.querySelector('.editar-periodo');
+        const frequencia = item.querySelector('.frequencia');
         const rotulos = {
             aprovada: 'Aprovada',
             reprovada: 'Reprovada',
@@ -177,6 +223,7 @@ function iniciarMaterias() {
             grupo.hidden = finalizada;
             periodo.hidden = finalizada;
             editor.hidden = finalizada;
+            frequencia.hidden = finalizada;
             for (const campo of campos) campo.readOnly = finalizada;
             situacao.textContent = rotulos[materia.situacao] ?? 'Em andamento';
         }
@@ -250,6 +297,7 @@ function iniciarMaterias() {
         });
 
         atualizarResultado(campos, resultado);
+        configurarFrequencia(item, materia);
         configurarSituacao(item, materia, resultado, campos);
         lista.append(item);
     }
