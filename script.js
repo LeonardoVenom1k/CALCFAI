@@ -137,9 +137,12 @@ function iniciarMaterias() {
         return texto.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('pt-BR').trim();
     }
 
-    function configurarSituacao(item, materia, resultado) {
+    function configurarSituacao(item, materia, resultado, campos) {
+        const grupo = item.querySelector('.botoes-situacao');
         const botoes = Array.from(item.querySelectorAll('.botoes-situacao button'));
         const situacao = item.querySelector('.materia-situacao');
+        const periodo = item.querySelector('.materia-periodo');
+        const editor = item.querySelector('.editar-periodo');
         const rotulos = {
             aprovada: 'Aprovada',
             reprovada: 'Reprovada',
@@ -147,20 +150,22 @@ function iniciarMaterias() {
         };
 
         function atualizarSituacao() {
+            const finalizada = Object.hasOwn(rotulos, materia.situacao);
             item.dataset.situacao = materia.situacao ?? '';
-            resultado.hidden = Object.hasOwn(rotulos, materia.situacao);
+            resultado.hidden = finalizada;
+            grupo.hidden = finalizada;
+            periodo.hidden = finalizada;
+            editor.hidden = finalizada;
+            for (const campo of campos) campo.readOnly = finalizada;
             situacao.textContent = rotulos[materia.situacao] ?? 'Em andamento';
-            for (const botao of botoes) {
-                botao.setAttribute('aria-pressed', String(botao.dataset.situacao === materia.situacao));
-            }
         }
 
         for (const botao of botoes) {
             botao.addEventListener('click', () => {
-                const escolhida = botao.dataset.situacao;
-                materia.situacao = materia.situacao === escolhida ? null : escolhida;
+                materia.situacao = botao.dataset.situacao;
                 atualizarSituacao();
                 salvarMaterias();
+                situacao.focus();
             });
         }
         atualizarSituacao();
@@ -208,7 +213,7 @@ function iniciarMaterias() {
         });
 
         atualizarResultado(campos, resultado);
-        configurarSituacao(item, materia, resultado);
+        configurarSituacao(item, materia, resultado, campos);
         lista.append(item);
     }
 

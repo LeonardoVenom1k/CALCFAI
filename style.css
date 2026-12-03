@@ -275,10 +275,7 @@ form button { margin-top: .75rem; }
 .botoes-situacao button[data-situacao="reprovada"],
 .botoes-situacao button[data-situacao="reprovada-por-faltas"] { --cor-situacao: #8b2634; }
 .botoes-situacao button:hover { background: var(--fundo); }
-.botoes-situacao button[aria-pressed="true"] {
-    background: var(--cor-situacao);
-    color: white;
-}
+.botoes-situacao[hidden] { display: none; }
 
 .materia-cabecalho {
     display: flex;

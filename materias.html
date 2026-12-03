@@ -8,8 +8,8 @@
     <link rel="icon" type="image/jpeg" href="img/logofai.jpg">
     <link rel="apple-touch-icon" sizes="180x180" href="img/icone-fai-180.png">
     <link rel="manifest" href="manifest.webmanifest">
-    <link rel="stylesheet" href="style.css?v=7">
-    <script src="script.js?v=6" defer></script>
+    <link rel="stylesheet" href="style.css?v=8">
+    <script src="script.js?v=7" defer></script>
 </head>
 <body>
     <header class="topo">
@@ -87,14 +87,14 @@
             </div>
             <div class="resultado" role="status"></div>
             <div class="finalizacao">
-                <p class="materia-situacao" role="status"></p>
+                <p class="materia-situacao" role="status" tabindex="-1"></p>
                 <div class="botoes-situacao" role="group" aria-label="Resultado da matéria">
-                    <button type="button" data-situacao="aprovada" aria-pressed="false">Passei</button>
-                    <button type="button" data-situacao="reprovada" aria-pressed="false">Reprovei</button>
-                    <button type="button" data-situacao="reprovada-por-faltas" aria-pressed="false">Reprovado por faltas</button>
+                    <button type="button" data-situacao="aprovada">Passei</button>
+                    <button type="button" data-situacao="reprovada">Reprovei</button>
+                    <button type="button" data-situacao="reprovada-por-faltas">Reprovado por faltas</button>
                 </div>
             </div>
-            <details>
+            <details class="editar-periodo">
                 <summary>Editar período</summary>
                 <form>
                     <div class="periodo">
