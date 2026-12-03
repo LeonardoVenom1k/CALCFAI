@@ -1,0 +1,22 @@
+{
+    "name": "CALCFAI",
+    "short_name": "CALCFAI",
+    "lang": "pt-BR",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "background_color": "#f0f4fa",
+    "theme_color": "#101f38",
+    "icons": [
+        {
+            "src": "img/icone-fai-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "img/icone-fai-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}
