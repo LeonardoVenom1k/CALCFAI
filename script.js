@@ -1,6 +1,7 @@
 const LIMITE_NOTA = 10000;
 const SOMA_APROVACAO = 14000;
 const CHAVE_MATERIAS = 'calcfai.materias.v1';
+const LIMITES_FALTAS = { 1: 8, 2: 18 };
 const formato = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 });
 
 function pontos(centesimos) {
@@ -162,12 +163,11 @@ function iniciarMaterias() {
         const aulas = item.querySelector('.aulas-semana');
         const faltas = item.querySelector('.total-faltas');
         const saldo = item.querySelector('.saldo-faltas');
-        const limites = { 1: 8, 2: 18 };
         aulas.value = materia.aulasPorSemana ?? '';
         faltas.value = materia.faltas ?? 0;
 
         function atualizarSaldo() {
-            const limite = limites[aulas.value];
+            const limite = LIMITES_FALTAS[aulas.value];
             const restante = limite - (materia.faltas ?? 0);
             saldo.dataset.estado = restante < 0 ? 'erro' : restante === 0 ? 'exame' : '';
             if (!limite) {
@@ -210,6 +210,7 @@ function iniciarMaterias() {
         const periodo = item.querySelector('.materia-periodo');
         const editor = item.querySelector('.editar-periodo');
         const frequencia = item.querySelector('.frequencia');
+        const faltasFinalizadas = item.querySelector('.faltas-finalizadas');
         const rotulos = {
             aprovada: 'Aprovada',
             reprovada: 'Reprovada',
@@ -224,6 +225,14 @@ function iniciarMaterias() {
             periodo.hidden = finalizada;
             editor.hidden = finalizada;
             frequencia.hidden = finalizada;
+            faltasFinalizadas.hidden = !finalizada;
+            if (finalizada) {
+                const limite = LIMITES_FALTAS[materia.aulasPorSemana];
+                const total = materia.faltas ?? 0;
+                faltasFinalizadas.textContent = limite
+                    ? `Faltas registradas: ${total} de ${limite} permitidas.`
+                    : `Faltas registradas: ${total}.`;
+            }
             for (const campo of campos) campo.readOnly = finalizada;
             situacao.textContent = rotulos[materia.situacao] ?? 'Em andamento';
         }
